@@ -14,6 +14,8 @@ Desarrollado en inicio como parte de mi Trabajo Fin de Máster:
 
 ## Descripción del proyecto
 
+<img width="1230" height="586" alt="Figura_GITHUB" src="https://github.com/user-attachments/assets/5ae77d8d-e93f-481a-b721-bab9b8018d73" />
+
 `mtDNA-ONT-pipeline` integra distintas etapas de análisis bioinformático para procesar lecturas de secuenciación Nanopore, desde el control de calidad y el alineamiento hasta la identificación y anotación de variantes.
 
 El proyecto incluye scripts para automatizar las distintas etapas del análisis, entornos de Conda para gestionar las dependencias, resultados de ejemplo y un visor HTML para facilitar la consulta de los resultados.
