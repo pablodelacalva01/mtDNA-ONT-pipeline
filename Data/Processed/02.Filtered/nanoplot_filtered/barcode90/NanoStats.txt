@@ -1,0 +1,27 @@
+General summary:         
+Mean read length:                731.0
+Mean read quality:                14.9
+Median read length:              391.0
+Median read quality:              16.2
+Number of reads:               7,897.0
+Read length N50:               1,117.0
+STDEV read length:             1,123.8
+Total bases:               5,772,495.0
+Number, percentage and megabases of reads above quality cutoffs
+>Q10:	7889 (99.9%) 5.8Mb
+>Q15:	5251 (66.5%) 4.2Mb
+>Q20:	875 (11.1%) 0.5Mb
+>Q25:	85 (1.1%) 0.0Mb
+>Q30:	11 (0.1%) 0.0Mb
+Top 5 highest mean basecall quality scores and their read lengths
+1:	37.0 (335)
+2:	36.3 (547)
+3:	32.7 (273)
+4:	32.4 (237)
+5:	32.3 (306)
+Top 5 longest reads and their mean basecall quality score
+1:	36031 (14.3)
+2:	29740 (14.4)
+3:	25191 (19.8)
+4:	7133 (17.8)
+5:	7027 (18.0)

@@ -1,0 +1,22 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="Variants passed mtDNA-Server">
+##FORMAT=<ID=AF,Number=1,Type=String,Description="Inferred Allele Frequency of top (non-reference) allele">
+##FORMAT=<ID=BQ,Number=1,Type=String,Description="Mean Base Quality of ALT Allele">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read Depth">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##Mutserve=v2.0.1
+##contig=<ID=NC_012920.1,length=16569>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	barcode88_minimap2_markdup.bam
+NC_012920.1	263	.	A	G	.	PASS	.	GT:AF:BQ:DP	1:1.00:33.64:42
+NC_012920.1	310	.	T	C	.	PASS	.	GT:AF:BQ:DP	0/1:0.167:28.11:42
+NC_012920.1	750	.	A	G	.	PASS	.	GT:AF:BQ:DP	1:1.00:30.57:35
+NC_012920.1	1438	.	A	G	.	PASS	.	GT:AF:BQ:DP	1:0.971:28.76:34
+NC_012920.1	3173	.	G	A	.	PASS	.	GT:AF:BQ:DP	0/1:0.042:29.12:260
+NC_012920.1	3243	.	A	G	.	PASS	.	GT:AF:BQ:DP	0/1:0.416:35.59:298
+NC_012920.1	3489	.	A	G	.	PASS	.	GT:AF:BQ:DP	0/1:0.047:28.66:234
+NC_012920.1	4769	.	A	G	.	PASS	.	GT:AF:BQ:DP	1:1.00:37.37:293
+NC_012920.1	6776	.	T	C	.	PASS	.	GT:AF:BQ:DP	1:1.00:33.23:198
+NC_012920.1	8860	.	A	G	.	PASS	.	GT:AF:BQ:DP	1:0.995:32.57:190
+NC_012920.1	10915	.	T	C	.	PASS	.	GT:AF:BQ:DP	1:0.967:31.79:214
+NC_012920.1	15326	.	A	G	.	PASS	.	GT:AF:BQ:DP	1:1.00:34.37:38
+NC_012920.1	16519	.	T	C	.	PASS	.	GT:AF:BQ:DP	1:1.00:37.87:39
