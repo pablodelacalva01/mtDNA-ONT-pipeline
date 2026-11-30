@@ -110,10 +110,10 @@ cd mtDNA-ONT-pipeline
 Los entornos se crean a partir de los archivos YAML incluidos en `enviroment/`.
 
 ```bash
-conda env create -f enviroment/ont_qc.yml
-conda env create -f enviroment/ont_align.yml
-conda env create -f enviroment/ont_vc.yml
-conda env create -f enviroment/ont_annot.yml
+conda env create -f Code/ont_qc.yml
+conda env create -f Code/ont_align.yml
+conda env create -f Code/ont_vc.yml
+conda env create -f Code/ont_annot.yml
 ```
 
 Si ya existe alguno de los entornos, comprueba si necesita actualizarse antes de volver a crearlo.
@@ -124,7 +124,7 @@ La preparación de las bases de datos debe realizarse la primera vez, siempre qu
 
 ```bash
 conda activate ont_annot
-bash scripts/04_annot_setup.sh
+bash Code/04_annot_setup.sh
 ```
 
 Es necesario comprobar que el nombre y la ruta del script coinciden con los archivos presentes en la versión instalada del repositorio.
@@ -137,7 +137,7 @@ Antes de ejecutar los scripts, revisa las rutas de entrada y salida, los paráme
 
 ```bash
 conda activate ont_qc
-bash scripts/01_qc_script.sh
+bash Code/01_qc_script.sh
 ```
 
 Esta etapa realiza el control de calidad y el filtrado de las lecturas.
@@ -146,7 +146,7 @@ Esta etapa realiza el control de calidad y el filtrado de las lecturas.
 
 ```bash
 conda activate ont_align
-bash scripts/02_alignment_script.sh
+bash Code/02_alignment_script.sh
 ```
 
 Esta etapa alinea las lecturas frente al genoma de referencia y genera los archivos necesarios para las etapas posteriores.
@@ -155,7 +155,7 @@ Esta etapa alinea las lecturas frente al genoma de referencia y genera los archi
 
 ```bash
 conda activate ont_vc
-bash scripts/03_vc_script.sh
+bash Code/03_vc_script.sh
 ```
 
 Esta etapa identifica las variantes a partir de los datos alineados.
@@ -164,7 +164,7 @@ Esta etapa identifica las variantes a partir de los datos alineados.
 
 ```bash
 conda activate ont_annot
-bash scripts/04_annot_script.sh
+bash Code/04_annot_script.sh
 ```
 
 Esta etapa añade información funcional y clínica a las variantes, según las herramientas y bases de datos configuradas.
