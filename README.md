@@ -52,7 +52,13 @@ mtDNA-ONT-pipeline/
 │   ├── AnnotationReports/
 │   ├── Haplogroups/
 │   └── TSV/
-├── visor_mtdna/
+├── main.nf
+├── nextflow.config
+├── docker_containers/
+│   ├── 01.qc/
+│   ├── 02.alignment/
+│   ├── 03.vc/
+│   └── 04.annotation/
 ├── enviroment/
 ├── scripts/
 ├── results/
@@ -60,7 +66,7 @@ mtDNA-ONT-pipeline/
 └── LICENSE
 ```
 
-**Nota:** `Code/`, `Data/`, `Tools/` y `Results/` representan la estructura de trabajo mostrada en el esquema. Los directorios `scripts/`, `enviroment/` y `results/` corresponden a las rutas utilizadas en las instrucciones del repositorio. Adapta este árbol a la estructura definitiva que publiques en GitHub.
+**Nota:** `Code/`, `Data/`, `Tools/` y `Results/` representan la estructura de trabajo mostrada en el esquema. Los directorios `scripts/`, `enviroment/` y `results/` corresponden a las rutas utilizadas en las instrucciones del repositorio. Se incluyen los archivos de configuración y ejecución del flujo de trabajo en Nextflow (`main.nf´) y los contenedores de Docker para su ejecución (`dokcer_containers/´).
 
 ### Descripción de los directorios
 
@@ -77,7 +83,7 @@ mtDNA-ONT-pipeline/
 | `Results/AnnotationReports/` | Informes de anotación. |
 | `Results/Haplogroups/` | Resultados de asignación de haplogrupos. |
 | `Results/TSV/` | Tablas de variantes en formato TSV. |
-| `visor_mtdna/` | Archivos del visor HTML para consultar los resultados. |
+| `docker_containers/` | Archivos para la creación de las imagenes y ejecución de contenedores. |
 | `enviroment/` | Archivos YAML con los entornos de Conda. |
 | `scripts/` | Scripts para ejecutar las distintas etapas del pipeline. |
 | `results/` | Resultados generados por los scripts del pipeline. |
@@ -96,7 +102,7 @@ Para ejecutar el pipeline bioinformático:
 
 Para consultar el visor HTML en Windows, sigue las instrucciones de la sección **Visor HTML en Windows**.
 
-## Instalación del pipeline bioinformático
+## Instalación del pipeline bioinformático - LOCAL
 
 ### 1. Clonar el repositorio
 
@@ -170,6 +176,105 @@ bash Code/04_annot_script.sh
 Esta etapa añade información funcional y clínica a las variantes, según las herramientas y bases de datos configuradas.
 
 Los comandos anteriores deben ajustarse si los nombres reales de los scripts difieren de los indicados.
+
+## Instalación y ejecución mediante Nextflow y Docker
+
+El pipeline también dispone de una implementación basada en **Nextflow DSL2 y Docker**, que permite automatizar las distintas etapas del análisis y ejecutar cada una de ellas en un entorno independiente y reproducible.
+
+A diferencia de la ejecución local mediante Conda, esta modalidad utiliza imágenes Docker que contienen las herramientas y dependencias necesarias para cada etapa del procesamiento.
+
+### Requisitos
+
+Para ejecutar esta versión se necesita:
+
+- Linux (preferiblemente Ubuntu 20.04 o posterior) o Windows mediante WSL2.
+- Java 11 o posterior.
+- Nextflow.
+- Docker Engine instalado y en ejecución.
+- Conexión a Internet para descargar las imágenes Docker.
+
+No es necesario crear ni activar los entornos de Conda para esta modalidad.
+
+### Estructura y configuración de Nextflow
+
+La implementación de Nextflow se encuentra en la raíz del repositorio y utiliza dos archivos principales:
+
+| Archivo | Ubicación | Función |
+|---|---|---|
+| `main.nf` | Raíz del repositorio | Define los procesos del pipeline y establece el orden de ejecución y las dependencias entre ellos. |
+| `nextflow.config` | Raíz del repositorio | Configura la ejecución mediante Docker y el acceso de los contenedores a los archivos del proyecto. |
+
+El archivo `main.nf` utiliza Nextflow DSL2 y organiza el análisis en cuatro procesos secuenciales:
+
+1. **QC:** control de calidad y filtrado de lecturas.
+2. **ALIGNMENT:** alineamiento de las lecturas y análisis de cobertura.
+3. **VC:** llamada de variantes.
+4. **ANNOTATION:** anotación de las variantes identificadas.
+
+El archivo `nextflow.config` habilita Docker y monta el directorio raíz del proyecto dentro de los contenedores en la ruta `/pipeline`, permitiendo acceder a los scripts y recursos del repositorio.
+
+### Imágenes Docker utilizadas
+
+Cada etapa del análisis se ejecuta mediante una imagen Docker independiente:
+
+| Etapa | Imagen Docker |
+|---|---|
+| QC | `pablodelacalva01/ont-qc:0.1.0` |
+| Alineamiento | `pablodelacalva01/ont-align:0.1.0` |
+| Llamada de variantes | `pablodelacalva01/ont-vc:0.1.0` |
+| Anotación | `pablodelacalva01/ont-annot:0.1.0` |
+
+Las definiciones de estos contenedores se encuentran en `docker_containers/`, organizadas por etapas del análisis.
+
+Las imágenes están publicadas en Docker Hub, por lo que Docker podrá descargarlas automáticamente durante la ejecución si no están disponibles localmente.
+
+### Ejecución del pipeline
+
+**1. Clonar el repositorio**
+
+```bash
+git clone https://github.com/pablodelacalva01/mtDNA-ONT-pipeline.git
+cd mtDNA-ONT-pipeline
+```
+
+**2. Comprobar Docker**
+
+Verifica que Docker está instalado y que el servicio está en ejecución:
+
+```bash
+docker --version
+docker info
+```
+
+**3. Comprobar Nextflow**
+
+```bash
+nextflow -version
+```
+
+**4. Ejecutar el pipeline**
+
+Desde el directorio raíz del repositorio:
+
+```bash
+nextflow run .
+```
+
+Nextflow identificará automáticamente el archivo `main.nf` y utilizará la configuración definida en `nextflow.config`.
+
+Durante la ejecución, Nextflow coordinará los cuatro procesos y Docker utilizará las imágenes correspondientes a cada etapa.
+
+### Monitorización y resultados
+
+Nextflow genera información de ejecución y directorios de trabajo para cada proceso. Entre los elementos que pueden consultarse se encuentran:
+
+- `.nextflow.log`: registro de ejecución de Nextflow.
+- `work/`: directorios de trabajo de los procesos.
+- `results/`: resultados generados por los scripts del pipeline, según su configuración.
+
+Para consultar los resultados, revisa las rutas de salida definidas en los scripts de cada etapa.
+
+**Nota:** La ejecución mediante Nextflow utiliza los scripts y las rutas de datos configurados en el proyecto. Antes de iniciar un análisis, comprueba que los datos de entrada, las referencias y las bases de datos necesarias están disponibles en las ubicaciones esperadas por dichos scripts.
 
 ## Visor HTML en Windows
 
@@ -248,6 +353,12 @@ Las herramientas empleadas en el pipeline incluyen:
 - ClinVar
 - gnomAD mitochondrial (v.3.1)
 
+**Nextflow**
+- Nextflow (v.26.10.8)
+
+**Docker-Desktop**
+- Docker (v.4.102.0)
+  
 La selección y disponibilidad de las herramientas dependen de los entornos y de las versiones configuradas en el proyecto.
 
 ## Reproducibilidad y limitaciones
