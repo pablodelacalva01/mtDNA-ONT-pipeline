@@ -17,3 +17,17 @@ tmp/
 
 # Conda
 .conda/
+
+# Nextflow
+.nextflow/
+.nextflow.log*
+work/
+
+# Temporary files
+*.tmp
+*.log
+*.temp
+
+# Operating system
+.DS_Store
+Thumbs.db
