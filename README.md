@@ -102,7 +102,7 @@ Para ejecutar el pipeline bioinformático:
 
 Para consultar el visor HTML en Windows, sigue las instrucciones de la sección **Visor HTML en Windows**.
 
-## Instalación del pipeline bioinformático - LOCAL
+## Instalación y ejecución: Local
 
 ### 1. Clonar el repositorio
 
@@ -177,7 +177,7 @@ Esta etapa añade información funcional y clínica a las variantes, según las 
 
 Los comandos anteriores deben ajustarse si los nombres reales de los scripts difieren de los indicados.
 
-## Instalación y ejecución mediante Nextflow y Docker
+## Instalación y ejecución: Nextflow y Docker
 
 El pipeline también dispone de una implementación basada en **Nextflow DSL2 y Docker**, que permite automatizar las distintas etapas del análisis y ejecutar cada una de ellas en un entorno independiente y reproducible.
 
